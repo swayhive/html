@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meeting Point Center Bar & Restaurant</title>
+  <meta name="description" content="Meeting Point Center Bar & Restaurant-view rooms, restaurant, bar, and event spaces. Book your stay today." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#0ea5a3;
+      --dark:#0f1724;
+      --muted:#64748b;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --radius:12px;
+      --maxwidth:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      color:var(--dark);
+      background:linear-gradient(180deg, #fbfdfe 0%, var(--bg) 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    .container{max-width:var(--maxwidth);margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 0;}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:inline-grid;place-items:center;color:white;font-weight:700;font-size:18px;
+    }
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--dark);text-decoration:none;font-weight:600}
+    .cta-btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+    /* Mobile nav */
+    .menu-toggle{display:none;background:transparent;border:0;font-size:22px}
+    .hero{
+      display:grid;grid-template-columns:1fr 480px;gap:28px;align-items:center;margin:18px 0 36px;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.95));
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:0 6px 24px rgba(15,23,36,0.06);
+    }
+    .hero h1{margin:0 0 12px;font-size:32px}
+    .hero p{margin:0 0 18px;color:var(--muted)}
+    .features{display:flex;gap:12px;flex-wrap:wrap}
+    .feat{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid rgba(15,23,36,0.04)}
+    .feat svg{width:18px;height:18px;opacity:0.9}
+    /* Reservation card */
+    .reserve{
+      background-image:url('https://images.unsplash.com/photo-1501117716987-c8e3a0b7a9a6?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=57f9d4a4b3f2e849b7f6aa8b0dbfe7f9');
+      background-size:cover;background-position:center;border-radius:var(--radius);min-height:380px;color:white;padding:22px;display:flex;flex-direction:column;justify-content:end;
+      box-shadow:inset 0 80px 120px rgba(0,0,0,0.25);
+    }
+    .reserve form{background:rgba(255,255,255,0.95);padding:12px;border-radius:10px;color:var(--dark)}
+    .form-row{display:flex;gap:8px}
+    .form-row input,.form-row select{flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef2}
+    .form-row input[type="date"]{padding:8px}
+    .btn-submit{display:block;width:100%;background:var(--dark);color:white;padding:12px;border-radius:9px;border:0;margin-top:8px;font-weight:700}
+    /* Cards */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(15,23,36,0.05)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+    .card h3{margin:6px 0}
+    .muted{color:var(--muted);font-size:14px}
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    footer{padding:28px 0;border-top:1px solid rgba(15,23,36,0.04);margin-top:36px;color:var(--muted)}
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      nav a{display:none}
+      .menu-toggle{display:inline-block}
+    }
+    @media (max-width:620px){
+      .container{padding:16px}
+      .grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      .card img{height:210px}
+      .reserve{min-height:320px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">MPC</div>
+        <div>
+          <div style="font-weight:700">Meeting Point Center</div>
+          <div style="font-size:13px;color:var(--muted)">Restaurant • Bar • Accomodation</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <a href="#rooms">Rooms</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a class="cta-btn" href="#reserve">Book Now</a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="mobileMenu" id="menuToggle">☰</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <p class="muted">Welcome to</p>
+          <h1>Meeting Point Center — Where comfort meets the lake scenery</h1>
+          <p class="muted">Experience curated stays with panoramic lake views, locally inspired cuisine and drinks. Perfect for stop overs, check ins, and small events.</p>
+
+          <div class="features" aria-hidden="true">
+            <div class="feat"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v20" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/></svg><div>Restaurant</div></div>
+            <div class="feat"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7h18" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/></svg><div>Bar</div></div>
+            <div class="feat"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/></svg><div>Accomodation</div></div>
+            <div class="feat"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/></svg><div>Event Spaces</div></div>
+          </div>
+        </div>
+
+        <aside id="reserve" class="reserve" aria-labelledby="reserveHeading">
+          <div style="margin-bottom:12px"><strong id="reserveHeading">Reserve Your Stay</strong><div class="muted" style="font-size:13px">No booking fees • Free cancellation 48 hrs before</div></div>
+
+          <form action="#" method="post" aria-label="Reservation form">
+            <div class="form-row" style="margin-bottom:8px">
+              <input name="checkin" type="date" required aria-label="Check in">
+              <input name="checkout" type="date" required aria-label="Check out">
+            </div>
+            <div class="form-row" style="margin-bottom:8px">
+              <select name="guests" required aria-label="Guests">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+              </select>
+              <input name="promo" type="text" placeholder="Promo code (optional)">
+            </div>
+            <button type="submit" class="btn-submit">Check Availability</button>
+          </form>
+        </aside>
+      </section>
+
+      <section id="rooms" aria-labelledby="roomsHeading">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <h2 id="roomsHeading" style="margin:0">Rooms & Suites</h2>
+          <div class="muted">From cozy to luxurious — find the perfect stay</div>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1505691723518-36a3a3b5a0b2?q=80&w=1200&auto=format&fit=crop" alt="Deluxe Ocean Room">
+            <h3>Deluxe Room</h3>
+            <div class="muted">Panoramic balcony • King bed • 35 m²</div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop" alt="Junior Suite">
+            <h3>Junior Suite</h3>
+            <div class="muted">Living area • Lake views • Complimentary breakfast</div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop" alt="Penthouse Suite">
+            <h3>Penthouse Suite</h3>
+            <div class="muted">Private terrace • Jacuzzi • Personalized concierge</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="services" aria-labelledby="servicesHeading" style="margin-bottom:20px">
+        <h2 id="servicesHeading">Services & Amenities</h2>
+        <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:12px">
+          <div class="card">
+            <h3>Bar & Restaurant</h3>
+            <p class="muted">Sip. Savor. Stay for awhile, fuel for memories worth remembering.</p>
+          </div>
+          <div class="card">
+            <h3>Accomodation</h3>
+            <p class="muted">Come for the night, stay in comfort. Escape. Exhale. Ennjoy.</p>
+          </div>
+          <div class="card">
+            <h3>Events & Meetings</h3>
+            <p class="muted">Flexible event spaces with catering and AV support for weddings and corporate events.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" aria-labelledby="galleryHeading" style="margin-bottom:20px">
+        <h2 id="galleryHeading">Gallery</h2>
+        <div class="gallery" style="margin-top:12px">
+          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop" alt="Hotel exterior">
+          <img src="https://images.unsplash.com/photo-1471115853179-bb1d604434e0?q=80&w=1200&auto=format&fit=crop" alt="Breakfast dining">
+          <img src="https://images.unsplash.com/photo-1505691723518-36a3a3b5a0b2?q=80&w=1200&auto=format&fit=crop" alt="Room interior">
+          <img src="https://images.unsplash.com/photo-1478019852204-9c8ae94e9b7e?q=80&w=1200&auto=format&fit=crop" alt="Rooftop bar">
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contactHeading" style="margin-bottom:12px">
+        <h2 id="contactHeading">Contact & Location</h2>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">
+          <div style="flex:1;min-width:260px" class="card">
+            <strong>Meeting Point Center</strong>
+            <div class="muted" style="margin-top:6px">471-40300 Homa Bay, Kenya</div>
+            <div style="margin-top:8px">
+              <div class="muted">Phone</div>
+              <div>+254790250718</div>
+            </div>
+            <div style="margin-top:8px">
+              <div class="muted">Email</div>
+              <div>meetingpointcenter98@gmail.com</div>
+            </div>
+          </div>
+
+          <div style="flex:2;min-width:260px" class="card">
+            <strong>Get in touch</strong>
+            <form action="#" method="post" style="margin-top:8px">
+              <div style="display:flex;gap:8px;margin-bottom:8px">
+                <input type="text" name="name" placeholder="Your name" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef2">
+                <input type="email" name="email" placeholder="Email" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef2">
+              </div>
+              <textarea name="message" rows="4" placeholder="Message" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef2"></textarea>
+              <button type="submit" class="btn-submit" style="margin-top:8px;background:var(--accent)">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div class="muted">© <strong>Meeting Point Center</strong> — All rights reserved</div>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:6px">
+          <a href="#" class="muted" style="text-decoration:none">Privacy</a>
+          <a href="#" class="muted" style="text-decoration:none">Terms</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Small mobile menu toggle
+    const toggle = document.getElementById('menuToggle');
+    toggle && toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      // Simple fallback: show native links with prompt on small screens
+      if(!expanded){
+        alert('Use on-page links: Rooms, Services, Gallery, Book Now.');
+      }
+    });
+  </script>
+</body>
+</html>
